@@ -1124,7 +1124,7 @@ def material_exchange_sell(request, tokens):
     try:
         user_assets_stale = (
             not sell_last_update
-            or (timezone.now() - sell_last_update).total_seconds() > 3600
+            or (timezone.now() - sell_last_update).total_seconds() > 300
         )
     except Exception:
         user_assets_stale = True
@@ -1595,7 +1595,7 @@ def material_exchange_sell(request, tokens):
         "assets_refreshing": assets_refreshing,
         "sell_assets_progress": sell_assets_progress,
         "sell_last_update": sell_last_update,
-        "sell_next_refresh_minutes": _minutes_until_refresh(sell_last_update),
+        "sell_next_refresh_minutes": _minutes_until_refresh(sell_last_update, window_seconds=300),
         "nav_context": _build_nav_context(request.user),
     }
 
